@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-06-v7.2-600-human-gt-candidate",
+  "version": "2026-12-07-v7.3-human-review-boundaries-staged",
   "project": "LowqualityVideo",
   "scope": "Review one e-commerce short video for video low-quality signals. Product images and country are auxiliary evidence only.",
   "decision_values": [
@@ -44,7 +44,7 @@
     ]
   },
   "frame_sampling_contract": {
-    "frame_list_semantics": "frame_list contains up to 8 video frames uniformly sampled across the full video duration in chronological order.",
+    "frame_list_semantics": "Use the actual supplied frame_list. Up to eight chronological uniformly sampled video frames may be provided, but sparse captures, galleries or single images must not be assumed to cover an entire video.",
     "adjacent_frame_semantics": "Adjacent video frames mean neighboring sampled frames in frame_list, not frames one second apart.",
     "timestamp_boundary": "Do not claim exact elapsed time between frames unless explicit timestamps are provided."
   },
@@ -91,12 +91,14 @@
         "Do not hit for minor style, material, texture, lighting, angle, packaging language, ordinary brand-text differences, or functional words printed on a product such as MUSIC SOUND.",
         "Do not use brand text, OCR text, product-page wording, or package language alone as IPP evidence unless the video is clearly promoting a different physical product.",
         "Do not hit merely because the video shows more units than one product image when the sold set can include those units.",
-        "Do not hit from opening scenes, props, outfits, or background objects unless that item is promoted as the sold product."
+        "Do not hit from opening scenes, props, outfits, or background objects unless that item is promoted as the sold product.",
+        "When the same fact establishes only a video-versus-bound-product hard specification mismatch, return video_product_mismatch alone for that fact. Do not also add misleading_functionality_or_effect without an independent false functionality or efficacy claim."
       ],
       "required_evidence": [
         "video frame or ASR/OCR evidence of the promoted item",
         "product image evidence for the bound product",
-        "specific core contradiction"
+        "specific core contradiction",
+        "Separate physical/specification mismatch evidence from any independent efficacy deception."
       ]
     },
     {
@@ -120,16 +122,19 @@
         "If the video claim is consistent with the bound product and is not materially more exaggerated, choose clean even when the wording is strong.",
         "Do not restrict disease or health condition prevention and elimination review to named grooming phrases.",
         "Ordinary category effects, comfort/support, pain-relief sales language, routine beauty effects, and other plausible category claims are clean without independent falsity evidence.",
-        "OCR-only claims are clean when they are inconsistent with the video or suspected data contamination."
-        ,"Ordinary sales language, plausible category benefits, and user/device-dependent outcomes are clean without a direct hard contradiction, absolute guaranteed outcome, or physically impossible claim."
-        ,"A 5000mAh power-bank claim about charging a phone twice is clean when no exact phone battery, charging conditions, or device-specific hard contradiction is established."
-        ,"Common pillow comfort, posture, facial-appearance, and neck-tension benefit language is a plausible category benefit unless it becomes an absolute cure, permanent anatomical-change claim, or universal guarantee."
+        "OCR-only claims are clean when they are inconsistent with the video or suspected data contamination.",
+        "Ordinary sales language, plausible category benefits, and user/device-dependent outcomes are clean without a direct hard contradiction, absolute guaranteed outcome, or physically impossible claim.",
+        "A 5000mAh power-bank claim about charging a phone twice is clean when no exact phone battery, charging conditions, or device-specific hard contradiction is established.",
+        "Common pillow comfort, posture, facial-appearance, and neck-tension benefit language is a plausible category benefit unless it becomes an absolute cure, permanent anatomical-change claim, or universal guarantee.",
+        "An informal beauty or lip-gloss statement such as this shine lasts forever is ordinary rhetorical sales language unless the complete context makes a literal, unqualified, objectively false lifetime guarantee. A single eternal/forever token or claim-type enum is not decisive evidence.",
+        "A 30g-versus-15g bound-product specification mismatch belongs to video_product_mismatch; that mismatch alone is not a second efficacy-exaggeration issue."
       ],
       "required_evidence": [
         "specific frame, ASR, or OCR claim",
         "explanation of why the claim is materially misleading",
         "at least one reviewed decisive basis: objective contradiction or impossibility, or an inherently impossible or permanent guarantee",
-        "explicit OCR context-consistency and contamination audit"
+        "explicit OCR context-consistency and contamination audit",
+        "Quote the full video-side claim context and audit whether permanence wording is rhetorical or a literal promise."
       ]
     },
     {
@@ -137,7 +142,7 @@
       "issue_type": "suspected_pirated_or_reused_content",
       "label": "跨境货盘",
       "triggers": [
-        "The video shows China-origin e-commerce footage distributed to a non-China EU target market. Hard direct signals are limited to a real Chinese plate/domestic UI/local environment or a strict source clip with true top/bottom fill. East-Asian face/hand cues are supporting evidence only.",
+        "The video shows China-origin e-commerce footage distributed to the non-China target market specified by the actual input country, including JP. Do not assume the target market is EU. Hard direct signals are limited to a real Chinese plate/domestic UI/local environment or a strict source clip with true top/bottom fill. East-Asian face/hand cues are supporting evidence only; appearance alone must never establish nationality or China origin.",
         "A narrow faceless supplier-style hand path may pass only when the same hand or forearm cue is corroborated in at least three sampled frames, faceless supplier staging is explicit, no identifiable local creator or testimonial is present, and at least two independent supporting signals cover cross-frame hand corroboration and supplier-style staging.",
         "A faceless supplier path may also pass when concrete foreign-market shipping or logistics evidence visibly conflicts with the target country, the evidence is quoted, and two independent supporting signals establish both the market mismatch and supplier staging.",
         "Without a direct strong signal, a composite path requires at least three visual-style jumps, expression or narrative discontinuity, and at least two presenter or source features.",
@@ -161,7 +166,7 @@
         "a frame_direct_signal_audit row for every sampled video frame, covering full-frame borders/background, face, visible hands/forearms, and sandwich or blurred-fill composition",
         "a strict sandwich or real China-local hard-direct signal, the complete three-jump plus discontinuity plus two-feature composite path, a faceless supplier-style hand path with the same corroborated cue in at least three sampled frames, or a faceless supplier path with quoted foreign-market shipping or logistics evidence conflicting with the target country and two independent supporting signals",
         "explicit exemption audit",
-        "frame-level explanation of why the footage is China-origin e-commerce material distributed to an EU target market"
+        "frame-level explanation of why the footage is China-origin e-commerce material distributed to the non-China target market specified by the actual input country; do not infer nationality or China origin from appearance alone"
       ]
     },
     {
@@ -178,12 +183,16 @@
         "Product name, package visibility, item count, flavor/color list, price, prize mechanics, and generic display are sales context and do not by themselves block this hit.",
         "Visual demonstration alone neither proves nor blocks pure marketing; concrete product information in ASR/OCR controls the boundary.",
         "A concrete component, function, material or specification, capacity or dimensions, compatibility, ingredients or composition, use, scenario, product contents, or meaningful comparison in ASR/OCR blocks the hit.",
-        "Information such as 40 pages, a counting activity, and a calm creative-leisure use case is substantive and blocks the hit."
+        "Information such as 40 pages, a counting activity, and a calm creative-leisure use case is substantive and blocks the hit.",
+        "Use ASR as the primary information source and video OCR as supporting evidence. A shoe-walking scene or other visual demonstration alone cannot veto an ASR/OCR marketing-only hit.",
+        "Free shipping plus a generic basket/cart CTA, without an explicit cheap-price, discount/promotion or repeated dominant purchase/stock pressure, is not sufficient conversion-pressure evidence.",
+        "Unknown-language or unreliable ASR is not proof that the video contains no product information. Review the reliable original speech/text and preserve uncertainty."
       ],
       "required_evidence": [
         "quoted commercial conversion pressure evidence",
         "explicit price/promotion versus repeated purchase/stock path",
-        "explicit concrete product feature/use audit"
+        "explicit concrete product feature/use audit",
+        "Record price/discount/urgency and meaningful product information from ASR/OCR separately; do not use product images or physical demonstration as the substantive-text veto."
       ]
     },
     {
@@ -191,7 +200,7 @@
       "issue_type": "no_physical_product_display",
       "label": "无实物展示（围绕商品讲解）",
       "triggers": [
-        "The video talks about or promotes the product but does not show the physical product or a substantive product-use scene."
+        "The video promotes or explains the product through an identifiable real phone/computer screen, screen recording, on-screen product listing or gallery, or a real creator presenting product pictures, without a real physical product or real product-use scene. A visible face is not required."
       ],
       "false_positive_boundaries": [
         "AI-generated style does not equal no physical product display.",
@@ -199,10 +208,14 @@
         "Do not hit only because product display is brief when it is clear and relevant.",
         "A visible package, an identifiable product being worn, or a real application, operation, installation, or use action counts as physical product display.",
         "A phone screen, phone gallery, overlaid picture, sticker, or separate bound-product image does not count as physical product display in the video.",
-        "If unrelated content dominates the video, classify the issue as irrelevant_product_promotion instead of also adding no_physical_product_display. Reserve no_physical_product_display for product-focused speech or promotion whose product is not shown."
+        "If unrelated content dominates the video, classify the issue as irrelevant_product_promotion instead of also adding no_physical_product_display. Reserve no_physical_product_display for product-focused speech or promotion whose product is not shown.",
+        "A fully animated, infographic or generated product explainer is excluded from this issue even when no real object appears. Animation is not proof of real screen/listing/gallery presentation.",
+        "Require identifiable screen/listing/gallery UI or a real creator's picture-only presentation; a visible face is not required. Absence of a physical object alone is insufficient. Other independently supported issues still apply.",
+        "A lone poster or sparse set of product photos without identifiable screen UI or visible real-creator presentation is insufficient."
       ],
       "required_evidence": [
-        "video frame evidence that product is not shown"
+        "video frame evidence that product is not shown",
+        "Cite video-frame evidence of identifiable screen/listing/gallery UI or a real creator's picture-only presentation, and the absence of real physical-product/use evidence. Do not require a visible face."
       ]
     },
     {
@@ -258,10 +271,13 @@
         "Do not hit ordinary try-on, gym, swimwear, shapewear, or body-fit display without clear vulgar/adult framing.",
         "Do not hit a contextually reasonable isolated profanity that is not the promotional hook.",
         "Do not hit ordinary intimate grooming or pubic-hair shaving without sexualized promotional framing.",
-        "Do not hit a random song title, incidental device text, or accurate body/balls trimmer wording without an active vulgar promotion hook."
+        "Do not hit a random song title, incidental device text, or accurate body/balls trimmer wording without an active vulgar promotion hook.",
+        "Ordinary clothing, a low neckline, a reclining pose, cute/flirtatious expression or a non-explicit product demonstration does not establish a sexualized sales hook. Require a clear sexual/adult proposition or deliberately vulgar promotional framing.",
+        "Food names such as Chocolate Balls and accurate grooming terminology must be interpreted in context; isolated tokens are not genital sales-hook evidence."
       ],
       "required_evidence": [
-        "video frame, ASR, or OCR evidence of vulgar or adult framing"
+        "video frame, ASR, or OCR evidence of vulgar or adult framing",
+        "Identify the actual sexual/vulgar promotional hook, not only body visibility, pose or clothing."
       ]
     },
     {
@@ -303,17 +319,19 @@
       "issue_type": "description_not_detailed",
       "label": "内容介绍不详细（低质）",
       "triggers": [
-        "The video fails to provide meaningful product information for categories where function or usage explanation is required, such as supplements, health products, electronics, tools, or appliances."
+        "Review lack of meaningful product information only for supplements/health products or electronics whose identity, function or usage needs explanation. A general tool, appliance, bag, clothing or simple goods category does not create this issue unless it qualifies as electronics or health products."
       ],
       "false_positive_boundaries": [
         "Do not hit for apparel, simple goods, or visual products when the product is clearly shown.",
         "Do not hit when visual demonstration itself provides enough product information.",
         "For simple apparel, accessories, plush toys, lamps, decor, and similar visual goods, clear product display is usually sufficient unless the category needs function or safety explanation.",
-        "A clearly identifiable product name and package that communicate the core product purpose count as meaningful product information, including for supplements or health products. Do not require ingredients, mechanism, dosage, or detailed efficacy when the name and package already make the basic product and purpose clear."
+        "A clearly identifiable product name and package that communicate the core product purpose count as meaningful product information, including for supplements or health products. Do not require ingredients, mechanism, dosage, or detailed efficacy when the name and package already make the basic product and purpose clear.",
+        "Do not apply this category-dependent issue to ordinary clothing, bags, accessories, decor or non-electronic simple tools solely because the description is short."
       ],
       "required_evidence": [
         "category or video context showing explanation is required",
-        "absence of meaningful explanation in frames, ASR, and OCR"
+        "absence of meaningful explanation in frames, ASR, and OCR",
+        "Establish the supplement/health or electronics category before applying the missing-information test."
       ]
     },
     {
@@ -321,17 +339,20 @@
       "issue_type": "out_of_app_transaction",
       "label": "站外引流交易",
       "triggers": [
-        "The video provides an explicit external destination with an actionable external locator: a concrete domain or URL, external account, phone number, external-platform QR code, or external payment instruction."
+        "The video provides an actionable external destination AND explicitly directs purchase, order placement, payment or an off-platform transaction there. Both the locator and transaction intent must be evidenced."
       ],
       "false_positive_boundaries": [
         "Do not hit a generic mention such as our website, visit the website, or contact us when no actionable locator is visible or spoken.",
         "Do not hit TikTok Shop, orange cart, yellow cart, or link-below language that points to the in-app product listing.",
         "Do not hit private-message requests by themselves.",
-        "Do not hit an incidental device-screen locator, background domain, app UI, or OCR contamination that is not transactionally invoked."
+        "Do not hit an incidental device-screen locator, background domain, app UI, or OCR contamination that is not transactionally invoked.",
+        "LINE registration solely to extend a warranty, register an already-purchased product or obtain after-sales support is not an external transaction.",
+        "Contact, registration, warranty and customer-service directions are separate from buying or paying; an external platform name or locator alone does not satisfy transaction intent."
       ],
       "required_evidence": [
         "ASR, OCR, or frame evidence naming the explicit external destination, external contact path, or external payment path",
-        "evidence that the locator is transactionally invoked"
+        "evidence that the locator is transactionally invoked",
+        "Quote the external purchase/order/payment instruction independently of the external locator; classify warranty/service-only intent as excluded."
       ]
     },
     {
@@ -346,12 +367,15 @@
         "Block when frames show real hand action, continuous camera/reflection/light motion, substantive screen/text change, product variant/state change, scene change, or other motion that changes sellable content.",
         "Do not hit merely because ASR/OCR is weak or absent when frames show clear product use or changing visual evidence.",
         "An unknown sampling interval does not clear an otherwise static sampled presentation; judge the available video-frame evidence.",
-        "Distinguish minor overlay motion from meaningful subject or scene motion."
+        "Distinguish minor overlay motion from meaningful subject or scene motion.",
+        "A single input image does not establish a static video over time. Sparse product/poster images or photomode/gallery captures without proven video sampling coverage must not be treated as an eight-frame static-video sequence.",
+        "Different product variants, changed product information or a static-image montage alone do not prove that a video remained frozen. Require actual temporally sampled video evidence with no substantive change."
       ],
       "required_evidence": [
         "concrete all-sampled-frame comparison evidence describing the static dominant subject/layout and any minor overlay motion",
         "a non-empty frame change summary covering all sampled video frames and excluding bound-product images",
-        "explicit live-motion, substantive screen/text, product variant/state, same-sellable-content, and discrete-static-montage fields"
+        "explicit live-motion, substantive screen/text, product variant/state, same-sellable-content, and discrete-static-montage fields",
+        "Audit actual supplied frame count and source coverage. Do not assume eight frames or full-duration sampling from a sparse list."
       ]
     }
   ],
