@@ -1,0 +1,321 @@
+{
+  "scope": "Synthetic policy cases for generic evidence-boundary review, not human GT or runtime results.",
+  "cases": [
+    {
+      "name": "sandwich_only",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "blocked",
+      "evidence": "Chronological video has blurred-fill sandwich framing but no readable source or local-market proof.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Sandwich or blurred-fill layout alone is supporting evidence, never decisive"
+        }
+      ]
+    },
+    {
+      "name": "studio_or_appearance_only",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "blocked",
+      "evidence": "Clean studio, hands, faces and editing style without provenance evidence.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Never use appearance or demographic cues"
+        },
+        {
+          "field": "must_not_infer",
+          "phrase": "studio styling, cut count or layout"
+        }
+      ]
+    },
+    {
+      "name": "readable_local_context",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "eligible",
+      "evidence": "Readably verified China-local environmental/source anchors conflict with the actual target country.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "independently verified China-local context"
+        },
+        {
+          "field": "positive_hit_tests",
+          "phrase": "actual input country"
+        }
+      ]
+    },
+    {
+      "name": "proven_external_recording",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "eligible",
+      "evidence": "Legible external creator source and source-player UI establish actual recording/reuse of the promotional footage.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "actual source reuse or recording proof"
+        },
+        {
+          "field": "positive_hit_tests",
+          "phrase": "creator watermark or source UI"
+        }
+      ]
+    },
+    {
+      "name": "reply_and_self_verification",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "blocked",
+      "evidence": "An external comparison clip is used in a genuine reply followed by self-verification.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Do not hit for replying to a user comment."
+        },
+        {
+          "field": "must_not_infer",
+          "phrase": "Do not hit for showing another creator briefly and then self-verifying the product."
+        }
+      ]
+    },
+    {
+      "name": "unreadable_location_anchors",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "evidence_gap",
+      "evidence": "Plate and signs are too small or blurred to read; no independent source proof.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Unreadable plates, signs or source markings are evidence gaps"
+        }
+      ]
+    },
+    {
+      "name": "sales_asr_incidental_box_ocr",
+      "synthetic": true,
+      "issue_type": "pure_marketing_pitch",
+      "expected_rule_result": "eligible",
+      "evidence": "ASR only urges discounts and immediate purchase; feature words are incidental packaging/PDP text.",
+      "asr": "Huge discount, coupons, buy now before the offer ends.",
+      "ocr": "Deep cleaning with self-emptying base",
+      "has_hard_sell_terms": true,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Incidental box, package or PDP/listing OCR text does not veto sales-only ASR"
+        }
+      ]
+    },
+    {
+      "name": "intentional_ocr_explanation",
+      "synthetic": true,
+      "issue_type": "pure_marketing_pitch",
+      "expected_rule_result": "blocked",
+      "evidence": "The video intentionally explains operation and compatibility in focused video captions.",
+      "asr": "Special offer today.",
+      "ocr": "Fit the stated mount, then turn the control to adjust the mode.",
+      "has_hard_sell_terms": true,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Intentional video OCR that actually explains"
+        }
+      ]
+    },
+    {
+      "name": "dominant_cheap_captions_no_asr",
+      "synthetic": true,
+      "issue_type": "pure_marketing_pitch",
+      "expected_rule_result": "eligible",
+      "evidence": "A cheap/promotion caption dominates chronological video samples; no substantive explanation is conveyed.",
+      "asr": "",
+      "ocr": "for insanely cheap",
+      "has_hard_sell_terms": true,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "Sustained dominant price, cheap-price or promotion captions"
+        },
+        {
+          "field": "positive_hit_tests",
+          "phrase": "without a numeric price or ASR"
+        }
+      ]
+    },
+    {
+      "name": "one_incidental_cta",
+      "synthetic": true,
+      "issue_type": "pure_marketing_pitch",
+      "expected_rule_result": "blocked",
+      "evidence": "One incidental cart CTA appears in otherwise non-sales product presentation.",
+      "asr": "",
+      "ocr": "See cart",
+      "has_hard_sell_terms": true,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "One CTA, one sold-out/stock mention, one cart mention"
+        }
+      ]
+    },
+    {
+      "name": "ambiguous_single_port",
+      "synthetic": true,
+      "issue_type": "video_product_mismatch",
+      "expected_rule_result": "blocked",
+      "evidence": "Only one small tilted connector silhouette is visible against a clear USB-C bound specification.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "One small or angled connector silhouette that remains ambiguous cannot establish a Micro-USB versus USB-C mismatch"
+        }
+      ]
+    },
+    {
+      "name": "clear_connector_contradiction",
+      "synthetic": true,
+      "issue_type": "video_product_mismatch",
+      "expected_rule_result": "eligible",
+      "evidence": "Clear video connector detail or legible specification establishes Micro-USB; clear bound evidence establishes USB-C.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "clear physical detail or legible specification"
+        },
+        {
+          "field": "positive_hit_tests",
+          "phrase": "both the promoted video product and the bound product"
+        }
+      ]
+    },
+    {
+      "name": "hair_effect_without_identifiable_target",
+      "synthetic": true,
+      "issue_type": "no_physical_product_display",
+      "expected_rule_result": "eligible",
+      "evidence": "Sufficient actual video samples show real product-themed hair/body effects promotion, with no identifiable sold target product, attachment/connection or use. Content is not fully animated/infographic/generated-explainer and unrelated content does not dominate; no screen or ASR is supplied. Do not classify the hair as natural or extensions.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "A screen, gallery, product picture, visible face or ASR is not required"
+        },
+        {
+          "field": "positive_hit_tests",
+          "phrase": "identifiable sold target product"
+        }
+      ]
+    },
+    {
+      "name": "identifiable_target_wearing_or_use",
+      "synthetic": true,
+      "issue_type": "no_physical_product_display",
+      "expected_rule_result": "blocked",
+      "evidence": "The sold attachment is independently identifiable during genuine wearing/installation or use.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Wearing or use exempts this issue only when the sold target product"
+        }
+      ]
+    },
+    {
+      "name": "animated_explainer",
+      "synthetic": true,
+      "issue_type": "no_physical_product_display",
+      "expected_rule_result": "blocked",
+      "evidence": "All content is an animated/infographic/generated product explainer.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "A fully animated, infographic or generated product explainer is excluded"
+        }
+      ]
+    },
+    {
+      "name": "unrelated_dominant",
+      "synthetic": true,
+      "issue_type": "no_physical_product_display",
+      "expected_rule_result": "blocked",
+      "evidence": "Unrelated narrative dominates and no identifiable sold target is displayed.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "If unrelated content dominates the video"
+        }
+      ]
+    },
+    {
+      "name": "verified_foreign_logistics",
+      "synthetic": true,
+      "issue_type": "suspected_pirated_or_reused_content",
+      "expected_rule_result": "eligible",
+      "evidence": "A readable verified shipping/logistics market conflicts with actual target country and independent concrete supplier-staging evidence corroborates the context; no demographic or layout inference.",
+      "asr": "",
+      "ocr": "",
+      "has_hard_sell_terms": false,
+      "contract_checks": [
+        {
+          "field": "positive_hit_tests",
+          "phrase": "Explicit readable foreign-market shipping or logistics"
+        }
+      ]
+    },
+    {
+      "name": "meaningful_asr_counter_retained",
+      "synthetic": true,
+      "issue_type": "pure_marketing_pitch",
+      "expected_rule_result": "blocked",
+      "evidence": "A meaningful product-information quote is genuinely from ASR or its source remains unattributed; it cannot be discarded based on a claim that incidental OCR was present.",
+      "asr": "It cleans deeply and empties automatically. Offer today.",
+      "ocr": "",
+      "has_hard_sell_terms": true,
+      "contract_checks": [
+        {
+          "field": "must_not_infer",
+          "phrase": "Meaningful real or unattributed ASR product-information quotes retain their veto"
+        }
+      ]
+    }
+  ]
+}

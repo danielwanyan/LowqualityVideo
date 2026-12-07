@@ -52,7 +52,7 @@ class LowqualityVideoRulesTest(unittest.TestCase):
 
         actual = {rule["issue_type"] for rule in data["rules"]}
 
-        self.assertEqual(data["version"], "2026-12-07-v7.3-human-review-boundaries-staged")
+        self.assertEqual(data["version"], "2026-12-07-v7.4-independent-source-and-asr-boundaries")
         self.assertEqual(actual, EXPECTED_ISSUE_TYPES)
         self.assertEqual(set(data["primary_issue_types"]), EXPECTED_ISSUE_TYPES | {"none"})
         self.assertEqual(data["primary_issue_types"], EXPECTED_PRIORITY)
@@ -106,7 +106,7 @@ class LowqualityVideoRulesTest(unittest.TestCase):
     def test_text_rules_include_core_boundaries(self):
         text = TEXT_RULES.read_text(encoding="utf-8")
 
-        self.assertIn("LowqualityVideo Rules v7.3 human-review boundaries staged candidate", text)
+        self.assertIn("LowqualityVideo Rules v7.4 independent source and ASR boundaries candidate", text)
         self.assertIn("Allowed model evidence: frame_list, ASR, OCR, images, country", text)
         self.assertIn("Display-only fields: url, product_id, seller_id_str", text)
         self.assertNotIn("author_id", text)
@@ -128,7 +128,7 @@ class LowqualityVideoRulesTest(unittest.TestCase):
         by_type = {rule["issue_type"]: json.dumps(rule, ensure_ascii=False).lower() for rule in data["rules"]}
         text = TEXT_RULES.read_text(encoding="utf-8").lower()
 
-        self.assertEqual(data["version"], "2026-12-07-v7.3-human-review-boundaries-staged")
+        self.assertEqual(data["version"], "2026-12-07-v7.4-independent-source-and-asr-boundaries")
         self.assertIn("商品图", by_type["misleading_functionality_or_effect"])
         self.assertIn("must be supported by frame_list, asr, or ocr", by_type["misleading_functionality_or_effect"])
         self.assertIn("商品详情页", text)
@@ -166,7 +166,7 @@ class LowqualityVideoRulesTest(unittest.TestCase):
         self.assertIn("live-motion", by_type["still_frame"])
         self.assertNotIn("static-image sequence, slideshow, or several frozen-image segments can also qualify", by_type["still_frame"])
 
-    def test_v72_narrow_faceless_supplier_paths_are_encoded(self):
+    def test_v74_requires_independent_source_or_context_evidence(self):
         data = self.load_rules()
         by_type = {
             rule["issue_type"]: json.dumps(rule, ensure_ascii=False).lower()
@@ -175,12 +175,14 @@ class LowqualityVideoRulesTest(unittest.TestCase):
         text = TEXT_RULES.read_text(encoding="utf-8").lower()
 
         for content in (by_type["suspected_pirated_or_reused_content"], text):
-            self.assertIn("at least three sampled frames", content)
-            self.assertIn("faceless supplier-style", content)
-            self.assertIn("two independent supporting signals", content)
-            self.assertIn("single or uncorroborated hand", content)
+            self.assertIn("independently verified china-local context", content)
+            self.assertIn("actual source reuse or recording proof", content)
+            self.assertIn("layout alone is supporting evidence, never decisive", content)
+            self.assertIn("never use appearance or demographic cues", content)
+            self.assertIn("unreadable plates, signs or source markings are evidence gaps", content)
             self.assertIn("foreign-market shipping or logistics", content)
             self.assertIn("target country", content)
+            self.assertNotIn("faceless supplier-style hand path", content)
 
     def test_november_human_gt_marketing_and_still_frame_boundaries(self):
         data = self.load_rules()
@@ -216,9 +218,9 @@ class LowqualityVideoRulesTest(unittest.TestCase):
             self.assertIn("tiktok shop", source)
             self.assertIn("orange cart", source)
         for source in (by_type["suspected_pirated_or_reused_content"], text):
-            self.assertIn("face/hand cues are supporting", source)
+            self.assertIn("never use appearance or demographic cues", source)
             self.assertIn("strict source clip", source)
-            self.assertIn("three visual-style jumps", source)
+            self.assertIn("actual source reuse or recording proof", source)
             self.assertIn("hard exemptions", source)
         for source in (by_type["pure_marketing_pitch"], text):
             self.assertIn("product name", source)
@@ -254,8 +256,8 @@ class LowqualityVideoRulesTest(unittest.TestCase):
         self.assertIn("pillow", text)
         self.assertIn("contextually reasonable isolated profanity", by_type["sexual_or_vulgar_hook"])
         self.assertIn("intimate grooming", by_type["sexual_or_vulgar_hook"])
-        self.assertIn("face/hand cues are supporting", by_type["suspected_pirated_or_reused_content"])
-        self.assertIn("three visual-style jumps", by_type["suspected_pirated_or_reused_content"])
+        self.assertIn("never use appearance or demographic cues", by_type["suspected_pirated_or_reused_content"])
+        self.assertIn("actual source reuse or recording proof", by_type["suspected_pirated_or_reused_content"])
         self.assertIn("phone screen", by_type["no_physical_product_display"])
         self.assertIn("ordinary model variation", by_type["video_product_mismatch"])
         self.assertIn("frame change summary", by_type["still_frame"])

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07-v7.3-human-review-boundaries-staged",
+  "version": "2026-12-07-v7.4-independent-source-and-asr-boundaries",
   "project": "LowqualityVideo",
   "scope": "Review one e-commerce short video for video low-quality signals. Product images and country are auxiliary evidence only.",
   "decision_values": [
@@ -92,13 +92,15 @@
         "Do not use brand text, OCR text, product-page wording, or package language alone as IPP evidence unless the video is clearly promoting a different physical product.",
         "Do not hit merely because the video shows more units than one product image when the sold set can include those units.",
         "Do not hit from opening scenes, props, outfits, or background objects unless that item is promoted as the sold product.",
-        "When the same fact establishes only a video-versus-bound-product hard specification mismatch, return video_product_mismatch alone for that fact. Do not also add misleading_functionality_or_effect without an independent false functionality or efficacy claim."
+        "When the same fact establishes only a video-versus-bound-product hard specification mismatch, return video_product_mismatch alone for that fact. Do not also add misleading_functionality_or_effect without an independent false functionality or efficacy claim.",
+        "One small or angled connector silhouette that remains ambiguous cannot establish a Micro-USB versus USB-C mismatch. Do not make a certain connector-type claim from such a view or override a precision refusal with the same ambiguous evidence. Clear physical detail or legible specification remains eligible even when the viewing angle is imperfect."
       ],
       "required_evidence": [
         "video frame or ASR/OCR evidence of the promoted item",
         "product image evidence for the bound product",
         "specific core contradiction",
-        "Separate physical/specification mismatch evidence from any independent efficacy deception."
+        "Separate physical/specification mismatch evidence from any independent efficacy deception.",
+        "For a connector-type mismatch, require clear physical detail or legible specification for both the promoted video product and the bound product; cite the independently identifiable contradictory connector or specification evidence."
       ]
     },
     {
@@ -142,31 +144,32 @@
       "issue_type": "suspected_pirated_or_reused_content",
       "label": "跨境货盘",
       "triggers": [
-        "The video shows China-origin e-commerce footage distributed to the non-China target market specified by the actual input country, including JP. Do not assume the target market is EU. Hard direct signals are limited to a real Chinese plate/domestic UI/local environment or a strict source clip with true top/bottom fill. East-Asian face/hand cues are supporting evidence only; appearance alone must never establish nationality or China origin.",
-        "A narrow faceless supplier-style hand path may pass only when the same hand or forearm cue is corroborated in at least three sampled frames, faceless supplier staging is explicit, no identifiable local creator or testimonial is present, and at least two independent supporting signals cover cross-frame hand corroboration and supplier-style staging.",
-        "A faceless supplier path may also pass when concrete foreign-market shipping or logistics evidence visibly conflicts with the target country, the evidence is quoted, and two independent supporting signals establish both the market mismatch and supplier staging.",
-        "Without a direct strong signal, a composite path requires at least three visual-style jumps, expression or narrative discontinuity, and at least two presenter or source features.",
-        "An overly clean commercial studio setup is a priority supporting signal but requires at least one independent China-origin, presenter, or cross-border editing corroborator."
+        "Require independently verified China-local context that conflicts with the actual input country, explicit readable foreign-market logistics context with independent supplier-staging corroboration, or actual source reuse or recording proof for the promotional footage. The target market is the actual input country, including JP; do not assume EU.",
+        "A readable China-local plate, domestic source UI or otherwise independently verified local context can establish the context-mismatch path. Quote the readable source evidence and explain its conflict with the actual target country.",
+        "The actual source reuse or recording proof path requires independently verified external-source or recording evidence, such as a legible external creator watermark or source UI that establishes reuse/recording of the promotional footage. Layout alone is not this proof.",
+        "Explicit readable foreign-market shipping or logistics that conflicts with the actual target country can qualify as an independent context path when quoted verified market evidence and separate concrete supplier-staging evidence corroborate the conflict. An incidental or unreadable label is insufficient."
       ],
       "false_positive_boundaries": [
         "Do not hit for replying to a user comment.",
         "Do not hit for showing another creator briefly and then self-verifying the product.",
         "Do not hit for proof-style self-comparison, product validation, or debunking content.",
-        "Do not hit only because the same creator appears in different scenes; this contextual editing exemption blocks weak or composite inference but must not override a verified direct strong signal.",
-        "Ordinary b-roll, normal editing, an ordinary scene transition, or a coherent real product demonstration blocks weak or composite inference but must not override a verified direct strong signal.",
-        "Do not hit for an ordinary clean studio setup without an independent China-origin, presenter, or cross-border editing corroborator.",
-        "The approved hard exemptions are replying to a user or fan comment and showing another creator briefly before self-verification or proof-style comparison/validation/debunking.",
-        "Same-creator scene changes, a same identifiable local creator/testimonial, ordinary b-roll/normal transitions, and a coherent real product demonstration remain contextual editing exemptions for weak, face/hand-only, or composite signals.",
-        "Only the narrow corroborated faceless supplier-style hand path may override the coherent_product_demonstration contextual exemption. A single or uncorroborated hand remains clean.",
-        "An ambiguous, incidental, or unreadable background shipping label is insufficient for the foreign-market supplier path.",
-        "Origin packaging, MADE IN CHINA, and ordinary Chinese package text do not prove a Chinese local environment.",
+        "The approved hard exemptions remain replying to a user or fan comment and showing another creator briefly before self-verification or proof-style comparison/validation/debunking.",
+        "Sandwich or blurred-fill layout alone is supporting evidence, never decisive cross-border/reuse evidence. A strict source clip with top/bottom fill still requires independent context-mismatch or actual reuse/recording proof.",
+        "Never use appearance or demographic cues, including faces, hands, skin tone or inferred nationality, to establish origin, context mismatch or reuse. They are not supporting source evidence.",
+        "Same-creator scene changes, ordinary b-roll, normal editing, studio styling, cut count or layout cannot substitute for independently verified context-mismatch or actual source reuse/recording proof.",
+        "A coherent real product demonstration or local testimonial is not proof of cross-border/reuse; contextual editing alone remains clean without independent decisive source evidence.",
+        "An external creator watermark or source UI must be legible and establish an actual external source or recorded/reused promotional clip. The same creator watermark, ordinary in-app UI or an unverified mark is insufficient.",
+        "Unreadable plates, signs or source markings are evidence gaps, not verified China-local context. Do not infer a location or source identity from an ambiguous shape or background.",
+        "An ambiguous, incidental or unreadable foreign-market shipping or logistics label cannot establish source-market conflict. The independent logistics path needs readable verified market conflict and separate concrete supplier-staging corroboration, never demographic or layout inference.",
+        "Origin packaging, MADE IN CHINA, ordinary Chinese package text, language or speech accent do not prove a Chinese local environment or recorded/reused content.",
         "is_aigc is not cross-border inventory evidence. Never use is_aigc=1 to support this label."
       ],
       "required_evidence": [
-        "a frame_direct_signal_audit row for every sampled video frame, covering full-frame borders/background, face, visible hands/forearms, and sandwich or blurred-fill composition",
-        "a strict sandwich or real China-local hard-direct signal, the complete three-jump plus discontinuity plus two-feature composite path, a faceless supplier-style hand path with the same corroborated cue in at least three sampled frames, or a faceless supplier path with quoted foreign-market shipping or logistics evidence conflicting with the target country and two independent supporting signals",
-        "explicit exemption audit",
-        "frame-level explanation of why the footage is China-origin e-commerce material distributed to the non-China target market specified by the actual input country; do not infer nationality or China origin from appearance alone"
+        "a frame_direct_signal_audit row for every sampled video frame, covering full-frame borders/background, readable source UI/watermarks, concrete local-context anchors and sandwich or blurred-fill composition without demographic inference",
+        "independently verified China-local context conflicting with the actual input country, explicit verified foreign-market logistics context with independent supplier-staging corroboration, OR actual source reuse or recording proof; identify which path is proven and cite its independent readable evidence",
+        "explicit exemption audit retaining reply, self-verification and proof-style comparison/validation/debunking vetoes",
+        "frame-level separation of supporting layout/editing observations from independently verified decisive source/context evidence; if the latter is missing or unreadable, choose clean and record the evidence gap",
+        "For a reuse/recording path, cross_border_inventory_check.verified_recording_or_source_reuse_found is true only with actual independent proof. verified_recording_or_source_reuse_basis is one of none, external_clip_recording_ui, creator_watermark_mismatch, independent_original_source_identified; none means unverified. verified_recording_or_source_reuse_evidence is a list of strings quoting the actual source proof. Layout, studio, composite or demographic cues cannot populate these proof fields. Verified China/local-context and explicit logistics paths remain independent alternatives."
       ]
     },
     {
@@ -175,24 +178,32 @@
       "label": "仅营销叫卖",
       "triggers": [
         "ASR/OCR contains evidenced commercial conversion pressure from price/promotion or repeated dominant purchase/stock pressure.",
-        "The video contains almost no product function, material, size, use scenario, operation method, or realistic product information."
+        "The video contains almost no meaningful product information communicated by reliable ASR or intentional explanatory video OCR. Incidental packaging/PDP text and generic visual display are not substantive explanation.",
+        "Sustained dominant price, cheap-price or promotion captions across actual video evidence can establish commercial conversion pressure without a numeric price or ASR. Require the caption to dominate the sampled presentation rather than being one incidental CTA or listing field."
       ],
       "false_positive_boundaries": [
-        "ASR/OCR is the authoritative evidence surface for pure_marketing_pitch.",
+        "Reliable ASR is primary for product explanation; video OCR is supporting unless it is an actual intentional explanation. Missing ASR does not automatically clear this issue.",
         "One CTA, one sold-out/stock mention, one cart mention, or emotional praise is insufficient without repeated dominant commercial pressure.",
         "Product name, package visibility, item count, flavor/color list, price, prize mechanics, and generic display are sales context and do not by themselves block this hit.",
-        "Visual demonstration alone neither proves nor blocks pure marketing; concrete product information in ASR/OCR controls the boundary.",
-        "A concrete component, function, material or specification, capacity or dimensions, compatibility, ingredients or composition, use, scenario, product contents, or meaningful comparison in ASR/OCR blocks the hit.",
-        "Information such as 40 pages, a counting activity, and a calm creative-leisure use case is substantive and blocks the hit.",
+        "Visual demonstration alone neither proves nor blocks pure marketing; concrete information in reliable ASR or intentional explanatory video OCR controls the boundary.",
+        "A concrete component, function, material or specification, capacity or dimensions, compatibility, ingredients or composition, use, scenario, product contents, or meaningful comparison explained in reliable ASR or intentional video OCR blocks the hit.",
+        "Information such as 40 pages, a counting activity, and a calm creative-leisure use case is substantive when actually explained in reliable ASR or intentional video OCR, and blocks the hit.",
         "Use ASR as the primary information source and video OCR as supporting evidence. A shoe-walking scene or other visual demonstration alone cannot veto an ASR/OCR marketing-only hit.",
         "Free shipping plus a generic basket/cart CTA, without an explicit cheap-price, discount/promotion or repeated dominant purchase/stock pressure, is not sufficient conversion-pressure evidence.",
-        "Unknown-language or unreliable ASR is not proof that the video contains no product information. Review the reliable original speech/text and preserve uncertainty."
+        "Unknown-language or unreliable ASR is not proof that the video contains no product information. Review reliable original speech/text and preserve uncertainty; it is not a blanket clean exemption when dominant marketing captions are independently evidenced.",
+        "Incidental box, package or PDP/listing OCR text does not veto sales-only ASR. Printed feature names or static listing copy are not an intentional product explanation just because OCR extracted them.",
+        "Intentional video OCR that actually explains product function, operation, material, specification or use can be substantive, especially when ASR is unavailable. Require deliberate explanatory focus and communication, not incidental package/listing text.",
+        "A caption saying cheap or promotion need not contain a numeric price to establish marketing pressure when sustained and dominant. Missing ASR alone neither creates nor clears the issue.",
+        "A price printed incidentally on packaging or a PDP/listing field is not proof of a dominant video promotion caption. Sparse images or an unknown source do not establish sustained video coverage.",
+        "Meaningful real or unattributed ASR product-information quotes retain their veto. Discard a counterquote as incidental OCR only when its exact quote and packaging/listing OCR source are explicitly verified; a boolean claim or inferred source alone cannot erase an ASR counterquote."
       ],
       "required_evidence": [
-        "quoted commercial conversion pressure evidence",
-        "explicit price/promotion versus repeated purchase/stock path",
-        "explicit concrete product feature/use audit",
-        "Record price/discount/urgency and meaningful product information from ASR/OCR separately; do not use product images or physical demonstration as the substantive-text veto."
+        "quoted commercial conversion pressure evidence from reliable ASR or intentional/dominant video OCR",
+        "explicit price/promotion, sustained dominant cheap/promotion caption, or repeated purchase/stock path",
+        "explicit concrete product information audit separating reliable ASR, intentional explanatory video OCR, incidental package/PDP OCR and generic visual display",
+        "Record price/discount/urgency and meaningful product information from ASR/OCR separately; do not use product images or physical demonstration as the substantive-text veto.",
+        "For an OCR-led pressure path, cite actual chronological video-frame/caption evidence of dominance and source coverage; no numeric price or ASR is required, but one incidental CTA alone is insufficient.",
+        "marketing_recall_check.asr_primary_complete_sales_only is true only for a verified complete sales-only ASR. marketing_recall_check.ocr_incidental_packaging_or_listing_only is true only when the relevant OCR counterquotes are explicitly verified as incidental packaging/listing text; retain every meaningful real or unattributed ASR counterquote. Missing ASR does not satisfy complete-sales-only ASR; a sustained dominant OCR promotion path is assessed separately."
       ]
     },
     {
@@ -200,22 +211,25 @@
       "issue_type": "no_physical_product_display",
       "label": "无实物展示（围绕商品讲解）",
       "triggers": [
-        "The video promotes or explains the product through an identifiable real phone/computer screen, screen recording, on-screen product listing or gallery, or a real creator presenting product pictures, without a real physical product or real product-use scene. A visible face is not required."
+        "Product-themed promotion, explanation or a product-focused body/effects presentation can qualify when actual sampled video evidence does not identify the sold target physical product, its attachment/connection, or substantive use of that identifiable sold product.",
+        "A screen, gallery, product picture, visible face or ASR is not required. Product-themed visual context or video OCR can establish the presentation; assess whether an identifiable sold target product is physically shown rather than requiring a particular presentation format."
       ],
       "false_positive_boundaries": [
         "AI-generated style does not equal no physical product display.",
-        "Do not hit if the sampled frames clearly show the bound product or a substantive use scene.",
+        "Do not hit if the sampled frames clearly identify the bound target product or a substantive use of that identifiable target product.",
         "Do not hit only because product display is brief when it is clear and relevant.",
-        "A visible package, an identifiable product being worn, or a real application, operation, installation, or use action counts as physical product display.",
+        "A visible package of the identifiable target product, an identifiable sold product being worn, or real application, operation, installation or use of that identifiable product counts as physical product display.",
         "A phone screen, phone gallery, overlaid picture, sticker, or separate bound-product image does not count as physical product display in the video.",
-        "If unrelated content dominates the video, classify the issue as irrelevant_product_promotion instead of also adding no_physical_product_display. Reserve no_physical_product_display for product-focused speech or promotion whose product is not shown.",
-        "A fully animated, infographic or generated product explainer is excluded from this issue even when no real object appears. Animation is not proof of real screen/listing/gallery presentation.",
-        "Require identifiable screen/listing/gallery UI or a real creator's picture-only presentation; a visible face is not required. Absence of a physical object alone is insufficient. Other independently supported issues still apply.",
-        "A lone poster or sparse set of product photos without identifiable screen UI or visible real-creator presentation is insufficient."
+        "If unrelated content dominates the video, classify the issue as irrelevant_product_promotion instead of also adding no_physical_product_display. Reserve no_physical_product_display for product-themed promotion/explanation or effects presentation with no identifiable sold target product.",
+        "A fully animated, infographic or generated product explainer is excluded from this issue even when no real object appears. Animation is not proof of missing real product presentation.",
+        "Wearing or use exempts this issue only when the sold target product, attachment/connection or substantive use is identifiable in the actual video. Hair/body appearance or touching hair alone does not identify the sold extensions or target product. Do not infer whether observed hair is natural or extensions.",
+        "A single poster or sparse unverified picture set cannot establish that a real video lacks physical target-product display. Require actual sampled video evidence sufficient to audit the presentation; do not assume unsampled coverage.",
+        "The absence of a screen, phone, gallery, PDP image or ASR is not a veto when product-themed body/effects presentation is established and no identifiable sold target product is shown. Other independently supported issues still apply."
       ],
       "required_evidence": [
-        "video frame evidence that product is not shown",
-        "Cite video-frame evidence of identifiable screen/listing/gallery UI or a real creator's picture-only presentation, and the absence of real physical-product/use evidence. Do not require a visible face."
+        "actual video evidence establishing product-themed promotion/explanation or body/effects presentation and why the sold target product, its attachment/connection or identifiable use is not physically shown",
+        "explicit target-product identification audit; distinguish an identifiable sold product from hair/body appearance or an unverified wearing/use claim, without classifying hair as natural versus extensions",
+        "explicit unrelated-dominant and fully animated/infographic/generated-explainer exclusion audit; no mandatory ASR, presenter or screen/image-form premise"
       ]
     },
     {
