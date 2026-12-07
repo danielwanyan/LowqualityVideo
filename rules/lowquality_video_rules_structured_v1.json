@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07-v7.4-independent-source-and-asr-boundaries",
+  "version": "2026-12-07-v7.5-price-inquiry-boundary",
   "project": "LowqualityVideo",
   "scope": "Review one e-commerce short video for video low-quality signals. Product images and country are auxiliary evidence only.",
   "decision_values": [
@@ -177,7 +177,7 @@
       "issue_type": "pure_marketing_pitch",
       "label": "仅营销叫卖",
       "triggers": [
-        "ASR/OCR contains evidenced commercial conversion pressure from price/promotion or repeated dominant purchase/stock pressure.",
+        "ASR/OCR contains evidenced commercial conversion pressure from an active selling promotion or repeated dominant purchase/stock pressure. A price mention alone does not establish this path.",
         "The video contains almost no meaningful product information communicated by reliable ASR or intentional explanatory video OCR. Incidental packaging/PDP text and generic visual display are not substantive explanation.",
         "Sustained dominant price, cheap-price or promotion captions across actual video evidence can establish commercial conversion pressure without a numeric price or ASR. Require the caption to dominate the sampled presentation rather than being one incidental CTA or listing field."
       ],
@@ -195,7 +195,8 @@
         "Intentional video OCR that actually explains product function, operation, material, specification or use can be substantive, especially when ASR is unavailable. Require deliberate explanatory focus and communication, not incidental package/listing text.",
         "A caption saying cheap or promotion need not contain a numeric price to establish marketing pressure when sustained and dominant. Missing ASR alone neither creates nor clears the issue.",
         "A price printed incidentally on packaging or a PDP/listing field is not proof of a dominant video promotion caption. Sparse images or an unknown source do not establish sustained video coverage.",
-        "Meaningful real or unattributed ASR product-information quotes retain their veto. Discard a counterquote as incidental OCR only when its exact quote and packaging/listing OCR source are explicitly verified; a boolean claim or inferred source alone cannot erase an ASR counterquote."
+        "Meaningful real or unattributed ASR product-information quotes retain their veto. Discard a counterquote as incidental OCR only when its exact quote and packaging/listing OCR source are explicitly verified; a boolean claim or inferred source alone cannot erase an ASR counterquote.",
+        "Price inquiries, discussion of an anomalous price, checking an individual price, or one ordinary link offered for a price check do not independently establish commercial conversion pressure. Distinguish those utterances from an active selling promotion, an evidenced push to purchase, or sustained dominant creator-authored cheap/promotion captions."
       ],
       "required_evidence": [
         "quoted commercial conversion pressure evidence from reliable ASR or intentional/dominant video OCR",
@@ -203,7 +204,8 @@
         "explicit concrete product information audit separating reliable ASR, intentional explanatory video OCR, incidental package/PDP OCR and generic visual display",
         "Record price/discount/urgency and meaningful product information from ASR/OCR separately; do not use product images or physical demonstration as the substantive-text veto.",
         "For an OCR-led pressure path, cite actual chronological video-frame/caption evidence of dominance and source coverage; no numeric price or ASR is required, but one incidental CTA alone is insufficient.",
-        "marketing_recall_check.asr_primary_complete_sales_only is true only for a verified complete sales-only ASR. marketing_recall_check.ocr_incidental_packaging_or_listing_only is true only when the relevant OCR counterquotes are explicitly verified as incidental packaging/listing text; retain every meaningful real or unattributed ASR counterquote. Missing ASR does not satisfy complete-sales-only ASR; a sustained dominant OCR promotion path is assessed separately."
+        "marketing_recall_check.asr_primary_complete_sales_only is true only for a verified complete sales-only ASR. marketing_recall_check.ocr_incidental_packaging_or_listing_only is true only when the relevant OCR counterquotes are explicitly verified as incidental packaging/listing text; retain every meaningful real or unattributed ASR counterquote. Missing ASR does not satisfy complete-sales-only ASR; a sustained dominant OCR promotion path is assessed separately.",
+        "Classify the quoted price utterance by its communicative purpose before setting commercial_conversion_pressure_found or asr_primary_complete_sales_only: inquiry, anomalous-price discussion, individual price check, and a single ordinary price-check link are not a complete sales-only pitch unless an independent active selling promotion or repeated purchase/stock path is also evidenced."
       ]
     },
     {
